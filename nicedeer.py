@@ -5,7 +5,6 @@ from io import BytesIO
 from fpdf import FPDF
 import arabic_reshaper
 from bidi.algorithm import get_display
-import sys
 
 
 
@@ -39,7 +38,6 @@ if not st.session_state.logged_in:
 
 st.set_page_config(page_title="صيدلية د/ مايكل", layout="centered")
 st.title("د/مايكل عاطف ابراهيم")
-st.write("python.version:", sys.version)
 
 
 uploaded_file = st.file_uploader("📤 ارفع ملف PDF يحتوي على جدول", type=["pdf"])
