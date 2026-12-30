@@ -113,8 +113,12 @@ if uploaded_file:
         
         # تنظيف وتحويل الأسعار لأرقام
         for col in ["Dis.", "Cop.", "Net"]:
-            df[col] = (df[col].astype(str).str.replace(r"(?i)\s*EGP", "", regex=True).str.replace(",", "", regex=False)
-             .str.strip())
+            df[col] = (df[col]
+              .astype(str)
+              .str.replace(r"(?i)EGP", "", regex=True)
+              .str.replace(r"\s+", "", regex=True)
+              .str.replace(",", "", regex=False)
+              .str.strip())
             df[col] = pd.to_numeric(df[col], errors="coerce")
 
         # تجهيز البيانات
@@ -123,7 +127,7 @@ if uploaded_file:
         df["سعر الوحدة"] = df["Unit"]
 
         # حساب سعر الكمية
-        df["سعر الكمية"] = (df["Dis."] + df["Cop."] + df["Net"]).round(2)
+        df["سعر الكمية"] = (df["Dis."] + df["Cop."] + df["Net"]).round(2
         final_df = df[["اسم الصنف", "الكمية", "سعر الوحدة", "سعر الكمية"]]
 
         
