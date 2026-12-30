@@ -70,6 +70,7 @@ if uploaded_file:
             match = re.search(r"Beneficiary Name\s*:\s*.*?/\s*(.+)", line)
             if match:
                 client_name = match.group(1).strip()
+                client_name = client_name.replace("هللا", "الله")
                 client_name = client_name[::-1]
 
 
