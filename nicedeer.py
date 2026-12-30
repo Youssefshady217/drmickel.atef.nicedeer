@@ -127,7 +127,7 @@ if uploaded_file:
         df["سعر الوحدة"] = df["Unit"]
 
         # حساب سعر الكمية
-        df["سعر الكمية"] = (df["Dis."] + df["Cop."] + df["Net"]).round(2
+        df["سعر الكمية"] = (df["Dis."] + df["Cop."] + df["Net"]).round(2)
         final_df = df[["اسم الصنف", "الكمية", "سعر الوحدة", "سعر الكمية"]]
 
         
